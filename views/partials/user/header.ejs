@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobimart</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <style>
+  .dropdown{
+    position: relative;
+    display: inline-block;
+  }
+  .dropdown-content{
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0,0.2);
+    z-index: 1000;
+    right: 0;
+  }
+  .dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+
+  }
+  .dropdown-content a:hover{
+    background-color: #f1f1f1;
+
+  }
+  .dropdown:hover .dropdown-content{
+    display: block;
+  }
+  .header{
+    position: relative;
+    z-index: 500;
+  }
+
+ </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>Summer Sale For All Swim Suits And Free Express Delivery – OFF 50%! <b>ShopNow</b></span>
+  <span>English ⌄</span>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+
+    <div class="logo">
+      <img src="/images/logo.png">
+      <strong>Mobimart</strong>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <nav class="nav desktop-nav">
+      <a class="active">Home</a>
+      <a>Contact</a>
+      <a>About</a>
+      <%if(user){%>
+        <div class="dropdown">
+          <a href="#" class="sign-in-link"><%=user.name%></a>
+          <div class="dropdown-content">
+            <a href="/userProfile">Profile</a>
+            <a href="/logout">Logout</a>
+          </div>
+        </div>
+        <%}else{%>
+
+      <a href="/signup">Sign Up</a>
+      <a href="/login">Login</a>
+      <%}%>
+    </nav>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="What are you looking for?">
+        <i class="fa fa-search"></i>
+      </div>
+
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa fa-shopping-cart"></i>
+      <i class="fa-regular fa-user"></i>
+
+      <!-- HAMBURGER -->
+      <i class="fa fa-bars hamburger"></i>
+    </div>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-nav">
+    <a>Home</a>
+    <a>Contact</a>
+    <a>About</a>
+    <a href="/signup">Sign Up</a>
+  </div>
+</header>
+
+<div class="container">

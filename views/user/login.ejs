@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobimart Login</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+.input{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:6px;
+outline:none;
+font-size:14px;
+}
+
+.input:focus{
+border-color:#ef4444;
+}
+
+.btn-primary{
+width:100%;
+background:#ef4444;
+color:white;
+padding:12px;
+border-radius:6px;
+font-weight:600;
+}
+
+.btn-primary:hover{
+background:#dc2626;
+}
+
+.btn-outline{
+width:100%;
+border:1px solid #ddd;
+padding:12px;
+border-radius:6px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+font-size:14px;
+}
+
+.error-message{
+color:red;
+font-size:12px;
+display:none;
+}
+
+</style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center px-4">
+
+<!-- MAIN WRAPPER -->
+
+<div class="bg-white w-full max-w-5xl rounded-lg shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+
+<!-- LEFT IMAGE -->
+
+<div class="hidden md:flex items-center justify-center bg-[#dff1f3] p-6">
+
+<img 
+src="/img/signup.png"
+alt="Login"
+class="max-w-xs lg:max-w-sm w-full object-contain"
+>
+
+</div>
+
+<!-- RIGHT LOGIN FORM -->
+
+<div class="p-6 sm:p-8 md:p-12 w-full">
+
+<h2 class="text-xl sm:text-2xl font-bold mb-2">
+Login to Your Account
+</h2>
+
+<p class="text-gray-500 mb-6 text-sm sm:text-base">
+Enter your details below
+</p>
+
+<form class="space-y-4" method="post" action="/login">
+
+<!-- EMAIL -->
+
+<input
+type="email"
+name="email"
+placeholder="Email or Phone Number"
+class="input"
+/>
+
+<div class="error-message"></div>
+
+<!-- PASSWORD -->
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+class="input"
+/>
+
+
+<div class="error-message"></div>
+<%if(locals.message && message.length>0){%>
+    <div class="alert alert-danger text-center text-red-500">
+        <%=message%>
+    </div>
+<%}%>
+
+
+<!-- LOGIN BUTTON -->
+
+<button class="btn-primary" type="submit">
+Log in
+</button>
+
+<!-- GOOGLE LOGIN -->
+
+<a href="/auth/google" class="btn-outline">
+
+<img
+src="https://www.svgrepo.com/show/475656/google-color.svg"
+class="w-5"
+>
+
+Login with Google
+
+</a>
+
+<!-- FORGOT PASSWORD -->
+
+<p class="text-right text-sm">
+
+<a href="/forgot-password" class="text-red-500">
+Forgot password?
+</a>
+
+</p>
+
+<!-- SIGNUP LINK -->
+
+<p class="text-center text-sm text-gray-600">
+
+Don't have an account?
+
+<a href="/signup" class="text-red-500 font-semibold">
+Sign Up
+</a>
+
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
